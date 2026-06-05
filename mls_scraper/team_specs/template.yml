@@ -1,0 +1,37 @@
+# Copy this file, rename it to your team id, and update the values.
+# Example command:
+# scrapy crawl team_from_spec -a spec_name=example_team -O output/example_team.csv
+
+team_name: Example Team
+bio_text_selector: "main ::text"
+
+pages:
+  - url: "https://example.com/staff"
+    department: "Front Office"
+    parsers:
+      - kind: split_text
+        item_selector: ".staff-list li"
+        text_selector: "::text"
+        split_on: "|"
+        field_order: name_title
+        title_required: true
+
+  - url: "https://example.com/coaches"
+    department: "Coaching Staff"
+    parsers:
+      - kind: named_card
+        item_selector: ".coach-card"
+        name_selector: "h2::text"
+        title_selector: ".coach-card__meta::text"
+        title_split_on: "|"
+        title_keep: before
+        title_required: false
+
+      - kind: plain_table
+        table_selector: ".staff-table table"
+        table_index: 0
+        row_selector: "tr"
+        name_selector: "td:nth-child(1) p::text, td:nth-child(1) p *::text"
+        title_selector: "td:nth-child(2) p::text, td:nth-child(2) p *::text"
+        department: "Technical Staff"
+        title_required: true

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mls-staff-scraper"
+version = "0.1.0"
+description = "Scrapy crawler for public MLS club staff directories."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [ls
+    "pyyaml>=6.0,<7.0",
+    "scrapy>=2.11,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["mls_scraper*"]

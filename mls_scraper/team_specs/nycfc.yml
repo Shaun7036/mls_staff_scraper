@@ -1,0 +1,24 @@
+team_name: New York City FC
+bio_text_selector: ".mls-c-basic-text .oc-c-body-part--text p::text, .mls-c-basic-text .oc-c-body-part--text p *::text"
+
+pages:
+  - url: "https://www.newyorkcityfc.com/team/staff"
+    department: "Front Office"
+    parsers:
+      - kind: split_text
+        item_selector: ".mls-c-basic-text .oc-c-body-part--text ul li"
+        text_selector: "::text"
+        split_on: "|"
+        field_order: name_title
+        title_required: true
+
+  - url: "https://www.newyorkcityfc.com/team/coaching-staff"
+    department: "Coaching Staff"
+    parsers:
+      - kind: split_text
+        item_selector: "div.oc-c-promo[id^='coaching-staff-']"
+        text_selector: "h2.fa-text__title::text"
+        split_on: ":"
+        field_order: title_name
+        title_required: true
+        bio_url_selector: "a[title='Learn More']::attr(href)"

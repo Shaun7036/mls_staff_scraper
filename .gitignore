@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+output/*.csv
+output/*.json
+output/*.jsonl
+!/mls_scraper_codex_starter.md

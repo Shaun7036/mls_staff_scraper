@@ -1,0 +1,44 @@
+team_name: CF Montreal
+
+pages:
+  - url: "https://en.cfmontreal.com/club/front-office"
+    department: "Front Office"
+    parsers:
+      - kind: table_with_department_headers
+        table_selector: "div.fo-table table"
+        table_index: 0
+        row_selector: "tr"
+        name_selector: "td:nth-child(1) p::text, td:nth-child(1) p *::text"
+        title_selector: "td:nth-child(2) p::text, td:nth-child(2) p *::text"
+        department: "Front Office"
+        header_transform: title
+
+  - url: "https://en.cfmontreal.com/club/technical-team"
+    department: "Technical Team"
+    parsers:
+      - kind: named_card
+        item_selector: "div.oc-c-promo[id^='staff-']"
+        name_selector: "h2.fa-text__title::text"
+        title_selector: ".fa-text__body p::text, .fa-text__body p *::text"
+        title_split_on: "|"
+        title_keep: before
+        title_required: false
+        department: "Coaching Staff"
+
+      - kind: plain_table
+        table_selector: "div.fo-table table"
+        table_index: 0
+        row_selector: "tr"
+        name_selector: "td:nth-child(1) p::text, td:nth-child(1) p *::text"
+        title_selector: "td:nth-child(2) p::text, td:nth-child(2) p *::text"
+        department: "Technical Staff"
+        title_required: true
+
+      - kind: plain_table
+        table_selector: "div.fo-table table"
+        table_index: 1
+        row_selector: "tr"
+        name_selector: "td:nth-child(1) p::text, td:nth-child(1) p *::text"
+        title_selector: "td:nth-child(2) p::text, td:nth-child(2) p *::text"
+        department: "Medical Staff"
+        title_required: true
